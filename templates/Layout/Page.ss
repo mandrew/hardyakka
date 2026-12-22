@@ -1,15 +1,21 @@
 <% include Sidebar %>
-<div id="main-content" class="typography">
-	<% include Breadcrumbs %>
-	<h2>$Title</h2>
-	<% if Content %>$Content<% end_if %>
-	
-	<!-- begin dummy content -- template used for testing -->
-	<% if $URLSegment=="home" %><% else %>
-	<% include ContentTemplate %>
+<article id="main-content" class="typography post flow">
+	$Breadcrumbs
+	<h1>$Title</h1>
+	<% if $ElementalArea %>
+		<%-- Support for content blocks, if enabled --%>
+		$ElementalArea
+	<% else %>
+		<%-- CMS page content --%>
+		$Content
 	<% end_if %>
-	<!-- end dummy content -->
+
+	<%-- begin dummy content -- template used for testing --%>
+	<% if $URLSegment!="home" && $isDev %>
+		<% include ContentTemplate %>
+	<% end_if %>
+	<%-- end dummy content --%>
 	
 	$Form
 	$PageComments
-</div>
+</article>

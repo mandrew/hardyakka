@@ -1,0 +1,7 @@
+/* Nav */
+nav {
+  font-size: 1.125rem;
+}
+.nav > * + * {
+  margin-left: var(--flow-space, 1em);
+}
