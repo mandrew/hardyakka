@@ -1,34 +1,102 @@
 /**
- * Typography styles
+ * Colors with dark mode
+ */
+ :root {
+  --black: #000000;
+  --dark: #252525;
+  --darkgrey: #474747;
+  --grey: #6e6e6e;
+  --lightgrey: #d3d3d3;
+  --light: #f3f3f3;
+  --white: #ffffff;
+  --color-background: var(--light);
+  --color-background-alt: var(--lightgrey);
+  --color-text: var(--dark);
+  --color-text-alt: var(--light);
+  --color-visited: var(--grey);
+  --color-border: var(--dark);
+  --color-light-border: var(--lightgrey);
+  --color-table-alt-bg: var(--darkgrey);
+  --color-table-alt-text: var(--white);
+  --color-table-bg: var(--white);
+  --color-table-header-text: var(--lightgrey);
+  --form-field-bg: var(--white);
+  --form-border: var(--dark);
+  --form-color-input: currentColor;
+  --form-color-fieldset: currentColor;
+  --form-error-bg: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--light);
+    --color-text-alt: var(--dark);
+    --color-visited: var(--lightgrey);
+    --color-border: var(--light);
+    --color-background: var(--darkgrey);
+    --color-background-alt: var(--grey);
+    --form-field-bg: var(--white);
+    --form-border: var(--lightgrey);
+    --form-color-input: var(--black);
+    --form-color-fieldset: var(--light);
+    --color-table-bg: var(--light);
+    --color-table-header-text: var(--grey);
+    --form-error-bg: var(--white);
+  }
+}
+
+/**
+ * Typography
  *
- * This typography file is included in the WYSIWYG editor and the front end. It provides
+ * This typography file is included in the WYSIWYG editor (using editor.css) and the front end. It provides
  * a place to add link styles and font styles you would like in the CMS and the Front End.
- * It has been merged from BlackCandy theme but updated to hopefully show all styles needed
- *
- * Note: for new styles please use the format ".typography (style name) {}" as TinyMCE will
- * then know to include this style in the WYSIWYG editor
  *
  * Author: Michael Andrewartha
  */
+body {
+	font-size: 1.125rem;
+	--flow-space: 1.8rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+h2,
+h3,
+footer {
+	--flow-space: 3rem;
+}
+
+h1 + *,
+h2 + *,
+h3 + * {
+	--flow-space: 1rem;
+}
 
 /**
  * Paragraphs 
  */
-.typography p {
+p {
 	margin: 1em 0;
+}
+/* More info: https://piccalil.li/quick-tip/limit-line-lengths-to-increase-readability/ */
+p,
+li,
+dl {
+  max-width: 70ch;
 }
 
 /**
  * Italics 
  */
-.typography em { font-style: italic; }
+em { font-style: italic; }
 
 /**
  * Address CSS quotes not supported in IE 6/7.
  */
 
-.typography q,
-.typography blockquote {
+q,
+blockquote {
     quotes: none;
 }
 
@@ -36,10 +104,10 @@
  * Address `quotes` property not supported in Safari 4.
  */
 
-.typography q:before,
-.typography q:after,
-.typography blockquote:before,
-.typography blockquote:after {
+q:before,
+q:after,
+blockquote:before,
+blockquote:after {
     content: '';
     content: none;
 }
@@ -47,48 +115,88 @@
 /**
  * Links 
  */
-.typography a,
-.typography a:active,
-.typography a:visited { color: #607890; }
-	.typography a:hover { color: #036; }
+a {
+	color: currentColor;
+}
+	
+a:hover {
+	text-decoration: none;
+}
 
-	/**
-	 * Link icons - merged from BlackCandy theme and will only work if you view the
-	 * site in IE8+, FF, Safari, Chrome and you include the images in the correct folder
-	 */
-	.typography a[href$=".pdf"],
-	.typography a[href$=".PDF"],
-	.typography a.pdf { padding-left: 18px; background: url(../images/icons/page_white_acrobat.png) no-repeat left center; }
-	
-	.typography a[href$=".doc"],
-	.typography a[href$=".DOC"],
-	.typography a.doc { padding-left: 18px; background: url(../images/icons/page_word.png) no-repeat left center; }
-	
-	.typography a[href$=".xls"],
-	.typography a[href$=".XLS"],
-	.typography a.xls { padding: 2px; padding-left: 18px; background: url(../images/icons/page_excel.png) no-repeat left center; }
-	
-	.typography a[href$=".gz"],
-	.typography a[href$=".GZ"],
-	.typography a[href$=".gzip"],
-	.typography a[href$=".GZIP"],
-	.typography a[href$=".zip"],
-	.typography a[href$=".ZIP"],
-	.typography a.archive { padding-left: 18px; background: url(../images/icons/page_white_zip.png) no-repeat left center; }
-	
-	/**
- 	 * Note: Note: .exe files can't be uploaded by default
- 	 */
-	.typography a[href$=".exe"],
-	.typography a[href$=".EXE"],
-	.typography a.application { padding-left: 18px; background: url(../images/icons/application.png) no-repeat left center; }
+:visited {
+	color: var(--color-visited);
+}
+
+/**
+  * Link icons - merged from BlackCandy theme and will only work if you view the
+  * site in IE8+, FF, Safari, Chrome and you include the images in the correct folder
+  */
+a[href$=".pdf"],
+a[href$=".PDF"],
+a.pdf { padding-left: 18px; background: url(../images/icons/page_white_acrobat.png) no-repeat left center; }
+
+a[href$=".doc"],
+a[href$=".DOC"],
+a.doc { padding-left: 18px; background: url(../images/icons/page_word.png) no-repeat left center; }
+
+a[href$=".xls"],
+a[href$=".XLS"],
+a.xls { padding: 2px; padding-left: 18px; background: url(../images/icons/page_excel.png) no-repeat left center; }
+
+a[href$=".gz"],
+a[href$=".GZ"],
+a[href$=".gzip"],
+a[href$=".GZIP"],
+a[href$=".zip"],
+a[href$=".ZIP"],
+a.archive { padding-left: 18px; background: url(../images/icons/page_white_zip.png) no-repeat left center; }
+
+/**
+  * Note: Note: .exe files can't be uploaded by default
+  */
+a[href$=".exe"],
+a[href$=".EXE"],
+a.application { padding-left: 18px; background: url(../images/icons/application.png) no-repeat left center; }
 
 /**
  * List styles
  */
-.typography ul, 
-.typography ol {
+ul, 
+ol {
 	margin: 1em 0;
+}
+li + li {
+  margin-top: 0.7rem;
+}
+
+/* Remove default list styles that have role=list added */
+.checkboxset ul,
+.optionset ul,
+ul[role="list"],
+ol[role="list"] {
+  list-style:none;
+  margin: 0;
+  padding: 0;
+}
+.checkboxset li,
+.optionset li,
+ul[role="list"] li,
+ol[role="list"] li {
+  margin-top: 0;
+}
+ul[role="list"] li,
+ol[role="list"] li {
+  display: inline-block;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(auto, 20ch) 1fr;
+  grid-gap: 0.5rem 1rem;
+}
+  
+dt {
+  font-weight: bold;
 }
 
 /**
@@ -97,68 +205,196 @@
  * Address font sizes within `section` and `article` in Firefox 4+, Safari 5,
  * and Chrome.
  */
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  font-weight: 500;
+  font-family: Georgia, Times, 'Times New Roman', serif;
+	line-height: 1.2;
+	max-width: 35ch;
+}
 
-.typography h1 {
-    font-size: 2em;
-    margin: 0.67em 0;
+h1,
+.h1 {
+	font-size: 2.5rem;
 }
-.typography h2 {
+
+h2,
+.h2 {
+	font-size: 2rem;
+}
+
+h3,
+.h3 {
+	font-size: 1.75rem;
+}
+
+h4,
+.h4 {
     font-size: 1.5em;
-    margin: 0.83em 0;
 }
-.typography h3 {
-    font-size: 1.17em;
-    margin: 1em 0;
+
+h5,
+.h5 {
+    font-size: 1.25em;
 }
-.typography h4 {
-    font-size: 1em;
-    margin: 1.33em 0;
+
+h6,
+.h6 {
+  font-size: 1em;
 }
-.typography h5 {
-    font-size: 0.83em;
-    margin: 1.67em 0;
+
+blockquote {
+  border-left: 0.25rem solid;
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  max-width: 55ch;
+  padding-left: 1.25rem;
 }
-.typography h6 {
-    font-size: 0.67em;
-    margin: 2.33em 0;
+  
+code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 0.95em;
+  font-weight: bold;
+}
+  
+pre {
+  padding: 1.25rem;
+  background-color: var(--color-background-alt);
+  max-width: 90ch;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+  
+pre code {
+  display: block;
+  width: 100%;
+  word-spacing: normal;
+  word-break: normal;
+  tab-size: 2;
+  hyphens: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /**
  * Table styles
- * TIP: leave the default styling blank and set up extra styles as below
+ * Default styling is removed when you add class="undefault-table"
  */
-.typography table {
-    border-collapse: collapse;
-    border-spacing: 0;
+table:not(.undefault-table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--color-text);
+  font-size: 12pt;
+  background: var(--color-table-bg);
 }
-.typography .formalTable { /* create your own table styling here */ }
+table:not(.undefault-table) tr {
+  border-bottom: 1px solid var(--color-border);
+}
+table:not(.undefault-table) tr td {
+  color: var(--color-text-dark);
+  background: var(--color-table-bg);
+}
+table:not(.undefault-table) tr:nth-child(2n) td {
+  background: var(--color-table-bg-alt);
+}
+table:not(.undefault-table) thead,
+table:not(.undefault-table) tfoot tr td,
+table:not(.undefault-table) th {
+  background: var(--color-table-alt-bg);
+  color: var(--color-table-alt-text);
+}
+table:not(.undefault-table) th,
+table:not(.undefault-table) td {
+  padding: .5em;
+  text-align: left;
+}
+table:not(.undefault-table) caption {
+  padding:.5em;
+}
 
 /**
  * WYSIWYG Editor Alignment Classes 
  */
-.typography .left { text-align: left; }
-.typography .center { text-align: center; }
-.typography .right { text-align: right; }
+.left { text-align: left; }
+.center { text-align: center; }
+.right { text-align: right; }
 
 /**
  * Images
- * Note: check adding images in a paragraph works fine .typography p img {}
+ * Note: check adding images in a paragraph works fine p img {}
  */
-.typography img { border: none; }
-	.typography img.right { float: right;margin-left: 20px; }
-	.typography img.left { float: left; margin-right: 20px; }
-	.typography img.leftAlone { float: left; margin-right: 100%; }
-	.typography img.center { float: none; margin-left: auto; margin-right: auto; display: block; }
+img { border: none; }
+	img.right { float: right;margin-left: 20px; }
+	img.left { float: left; margin-right: 20px; }
+	img.leftAlone { float: left; margin-right: 100%; }
+	img.center { float: none; margin-left: auto; margin-right: auto; display: block; }
 	
 /**
  * Images with a caption
  * Note: set margin here to separate caption from image and body text
- * .typography .captionImage,
- * .typography .captionImage img {}
+ * .captionImage,
+ * .captionImage img {}
  * Note: by default the image caption alignment is set to the image alignment
  * which looks strange so setting the text align by default fixes this issue
  */
-	.typography .captionImage.right { float: right; margin-left: 20px; }
-	.typography .captionImage.left { float: left; margin-right: 20px; }
-	.typography .captionImage.center { float: none; margin-left: auto; margin-right: auto; }
-	.typography .captionImage p.caption { font-weight: normal; text-align: left; }
+	.captionImage.right { float: right; margin-left: 20px; }
+	.captionImage.left { float: left; margin-right: 20px; }
+	.captionImage.center { float: none; margin-left: auto; margin-right: auto; }
+	.captionImage p.caption { font-weight: normal; text-align: left; }
+
+/* button holder */
+.Actions {
+  margin-top: 1rem;
+}
+/* button */
+input[type="submit"],
+input[type="reset"],
+.btn {
+  display: inline-block;
+  padding: 0.7em 1.2em;
+  margin: 0 0.3em 0.3em 0;
+  border-radius: 0.2em;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-weight: 300;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  border-width: 0.1em;
+  border-style: solid;
+}
+input[type="submit"],
+.btn {
+  border-color: var(--color-border);
+}
+input[type="submit"]:hover,
+.btn:hover {
+  color: var(--color-text);
+  background-color: var(--color-field-bg);
+}
+input[type="reset"] {
+  background-color: transparent;
+  border-color: transparent;
+}
+input[type="reset"]:hover {
+  text-decoration: underline;
+}
+@media all and (max-width:30em){
+  input[type="submit"],
+  .btn {
+    display: block;
+    margin: 0.4em auto;
+  }
+}

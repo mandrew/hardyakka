@@ -15,12 +15,12 @@
 	    "issues": "http://github.com/mandrew/hardyakka/issues"
 	},
 	"require": {
-        "silverstripe/framework": "^4.0"
+        "silverstripe/framework": "^5.0"
     },
 	"extra": {
         "expose": [
             "css",
-			"ico",
+						"ico",
             "images",
             "js"
         ]

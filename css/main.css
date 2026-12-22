@@ -1,37 +1,73 @@
-/*! HTML5 Boilerplate v5.2.0 | MIT License | https://html5boilerplate.com/ */
+/* Nav */
+@import url("components/navigation.css");
 
-/*
- * What follows is the result of much research on cross-browser styling.
- * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
- * Kroc Camen, and the H5BP dev community and team.
- */
-
-/* ==========================================================================
-   Base styles: opinionated defaults
-   ========================================================================== */
-
-html {
-    color: #222;
-    font-size: 1em;
-    line-height: 1.4;
+:root {
+  --black: #000000;
+  --dark: #252525;
+  --darkgrey: #474747;
+  --grey: #6e6e6e;
+  --lightgrey: #d3d3d3;
+  --light: #f3f3f3;
+  --white: #ffffff;
+  --red: #d4351c;
+  --green: #00703c;
+  --color-background: var(--light);
+  --color-background-alt: var(--lightgrey);
+  --color-text: var(--dark);
+  --color-text-dark: var(--dark);
+  --color-text-alt: var(--light);
+  --color-visited: var(--grey);
+  --color-border: var(--dark);
+  --color-light-border: var(--lightgrey);
+  --color-table-alt-bg: var(--darkgrey);
+  --color-table-alt-text: var(--white);
+  --color-table-bg: var(--white);
+  --color-table-bg-alt: var(--lightgrey);
+  --form-field-bg: var(--white);
+  --form-border: var(--dark);
+  --form-color-input: currentColor;
+  --form-color-fieldset: currentColor;
+  --form-error-bg: transparent;
+  --form-error-text: var(--red);
+  --form-success-text: var(--green);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--light);
+    --color-text-alt: var(--dark);
+    --color-visited: var(--lightgrey);
+    --color-border: var(--light);
+    --color-background: var(--darkgrey);
+    --color-background-alt: var(--grey);
+    --form-field-bg: var(--white);
+    --form-border: var(--lightgrey);
+    --form-color-input: var(--black);
+    --form-color-fieldset: var(--light);
+    --color-table-header-text: var(--grey);
+    --color-table-bg: var(--darkgrey);
+    --color-table-bg-alt: var(--lightgrey);
+    --form-error-bg: var(--white);
+  }
 }
 
 /*
- * Remove text-shadow in selection highlight:
- * https://twitter.com/miketaylr/status/12228805301
- *
- * These selection rule sets have to be separate.
- * Customize the background color to match your design.
- */
+* Remove text-shadow in selection highlight:
+* https://twitter.com/miketaylr/status/12228805301
+*
+* Vendor-prefixed and regular ::selection selectors cannot be combined:
+* https://stackoverflow.com/a/16982510/7133471
+*
+* Customize the background color to match your design.
+*/
 
 ::-moz-selection {
-    background: #b3d4fc;
-    text-shadow: none;
+  background: #b3d4fc;
+  text-shadow: none;
 }
 
 ::selection {
-    background: #b3d4fc;
-    text-shadow: none;
+  background: #b3d4fc;
+  text-shadow: none;
 }
 
 /*
@@ -39,12 +75,12 @@ html {
  */
 
 hr {
-    display: block;
-    height: 1px;
-    border: 0;
-    border-top: 1px solid #ccc;
-    margin: 1em 0;
-    padding: 0;
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
 }
 
 /*
@@ -59,7 +95,7 @@ iframe,
 img,
 svg,
 video {
-    vertical-align: middle;
+  vertical-align: middle;
 }
 
 /*
@@ -67,9 +103,9 @@ video {
  */
 
 fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /*
@@ -77,82 +113,360 @@ fieldset {
  */
 
 textarea {
-    resize: vertical;
-}
-
-/* ==========================================================================
-   Browser Upgrade Prompt
-   ========================================================================== */
-
-.browserupgrade {
-    margin: 0.2em 0;
-    background: #ccc;
-    color: #000;
-    padding: 0.2em 0;
+  resize: vertical;
 }
 
 /* ==========================================================================
    Author's custom styles
    ========================================================================== */
+/* Globals */
+body {
+  padding: 3rem 0;
+}
 
+/* focus state */
+:focus,
+.optionset input[type="radio"]:focus + label::before,
+.checkboxset input[type="checkbox"]:focus + label::before
+ {
+	outline: 1px dashed currentColor;
+	outline-offset: 0.15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :focus,
+  .optionset input[type="radio"]:focus + label::before,
+  .checkboxset input[type="checkbox"]:focus + label::before {
+    outline-color: var(--light);
+  }
+}
 
+/* Breadcrumbs */
+.breadcrumb {
+  font-size: 0.9rem;
+  margin-top: 2em;
+}
+.breadcrumb a:after {
+  display: inline-block;
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-inline: 5px;
+  border-top: 2px solid var(--color-border);
+  border-right: 2px solid var(--color-border);
+  transform: rotate(45deg);
+}
+.breadcrumb li:last-of-type a:after {
+  display: none;
+}
+  
+/* Handy utils */
+.wrapper {
+  max-width: 65rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+  
+/* More info: https://piccalil.li/quick-tip/flow-css-utility/ */
+.flow > * + * {
+  margin-top: var(--flow-space, 1em);
+}
 
+.header-title,
+.header-tagline {
+  font-weight: 500;
+  font-family: Georgia, Times, 'Times New Roman', serif;
+}
 
+.header-title {
+  font-size: 4em;
+  text-decoration: none;
+}
+.header-title:visited {
+  color: var(--color-text);
+}
+.header-title:hover {
+  text-decoration: underline;
+}
 
+.header-tagline {
+  font-size: 2em;
+  margin-top: 0;
+}
 
+/* form styles */
+.error-container {
+  color: var(--color-text-dark);
+  padding: 15px;
+  margin-bottom: 30px;
+  border: 5px solid var(--form-error-text);
+  background-color: var(--form-error-bg);
+}
+.error-container ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.error-container h4 {
+  margin: 0 0 1rem 0;
+}
+.error-container a {
+  font-weight: 700;
+  color: var(--form-error-text);
+}
+form .message {
+  display: inline-block;
+  background-color: var(--form-error-bg);
+  padding: 0.2rem 0.5rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+form .message.error,
+form .message.bad,
+form .message.required {
+  color: var(--form-error-text);
+}
+form .message.good {
+  color: var(--form-success-text);
+}
 
+button,
+fieldset,
+input,
+legend,
+select,
+textarea {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /* should this be in *? */
+}
 
+button,
+fieldset,
+legend,
+input[type="reset"] {
+  color: var(--form-color-fieldset);
+}
 
+.field {
+  margin: 1rem 0;
+}
 
+label {
+  display: inline-block;
+  vertical-align: middle;
+  padding-bottom: 0.2rem;
+}
 
+input,
+select,
+textarea {
+  border: 1px solid var(--form-border);
+  background-color: var(--form-field-bg);
+  border-radius: 0.25rem;
+  color: var(--form-color-input);
+}
 
+input[type="text"],
+input[type="email"],
+input[type="file"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  font: 1.25rem / 1.5 sans-serif;
+  display: block;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="file"],
+textarea {
+  width: 100%;
+}
+@media all and (min-width:40em) {
+  input[type="text"],
+  input[type="email"],
+  input[type="file"],
+  input[type="password"],
+  textarea {
+    width: 40%;
+  }
+}
 
+textarea {
+  min-height: 10rem;
+}
 
+select {
+  line-height: 1.75;
+}
 
+/* custom radio and checkboxes */
+.optionset > li,
+.checkbox { /* holder */
+  display: block;
+  position: relative;
+  min-height: 40px;
+  margin-bottom: 16px;
+  padding: 0 0 0 40px;
+  clear: left;
+}
+.optionset > li:last-child,
+.optionset > li:last-of-type {
+  margin-bottom: 0;
+}
+.optionset input[type="radio"],
+.checkboxset input[type="checkbox"],
+.checkbox input[type="checkbox"] {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  margin: 0;
+  opacity: 0;
+}
+.optionset li label,
+.checkboxset li label,
+.checkbox label { /* label */
+  display: inline-block;
+  margin-bottom: 0;
+  padding: 8px 15px 5px;
+  cursor: pointer;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+}
+/* styling the radio button */
+.optionset input[type="radio"] + label:before,
+.checkboxset input[type="checkbox"] + label:before,
+.checkbox input[type="checkbox"] + label:before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--form-field-bg);
+  border: 1px solid var(--form-border);
+}
+.optionset input[type="radio"] + label:before {
+  border-radius: 50%;
+}
+.optionset input[type="radio"] + label:after,
+.checkboxset input[type="checkbox"] + label:after,
+.checkbox input[type="checkbox"] + label:after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+}
+.optionset input[type="radio"] + label:after {
+  top: 10px;
+  left: 10px;
+  width: 0;
+  height: 0;
+  border: 10px solid var(--form-color-input);
+  border-radius: 50%;
+  background: currentColor;
+}
+.checkboxset input[type="checkbox"] + label:after,
+.checkbox input[type="checkbox"] + label:after {
+  top: 11px;
+  left: 9px;
+  width: 18px;
+  height: 7px;
+  -webkit-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  border: solid var(--form-color-input);
+  border-width: 0 0 5px 5px;
+  border-top-color: transparent;
+  background: transparent;
+}
 
+/* state styling */
+.optionset input[type="radio"]:focus + label:before,
+.checkboxset input[type="checkbox"]:focus + label:before,
+.checkbox input[type="checkbox"]:focus + label:before {
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+}
+
+.optionset input[type="radio"]:checked + label:after,
+.checkboxset input[type="checkbox"]:checked + label:after,
+.checkbox input[type="checkbox"]:checked + label:after {
+  opacity: 1;
+}
+
+.optionset input[type="radio"]:disabled + label,
+.checkboxset input[type="checkbox"]:disabled + label,
+.checkbox input[type="checkbox"]:disabled + label {
+  cursor: default;
+}
+
+.checkboxset input[type="checkbox"]:disabled + label,
+.checkbox input[type="checkbox"]:disabled + label {
+  opacity: 0.5;
+}
 
 /* ==========================================================================
    Helper classes
    ========================================================================== */
 
 /*
- * Hide visually and from screen readers:
+ * Hide visually and from screen readers
  */
 
-.hidden {
-    display: none !important;
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+ /*
+  * Hide only visually, but have it available for screen readers:
+  * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+  *
+  * 1. For long content, line feeds are not interpreted as spaces and small width
+  *    causes content to wrap 1 word per line:
+  *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+  */
+
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
 }
 
 /*
- * Hide only visually, but have it available for screen readers:
- * http://snook.ca/archives/html_and_css/hiding-content-for-accessibility
- */
-
-.visuallyhidden {
-    border: 0;
-    clip: rect(0 0 0 0);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-}
-
-/*
- * Extends the .visuallyhidden class to allow the element
+ * Extends the .sr-only class to allow the element
  * to be focusable when navigated to via the keyboard:
  * https://www.drupal.org/node/897638
  */
 
-.visuallyhidden.focusable:active,
-.visuallyhidden.focusable:focus {
-    clip: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    position: static;
-    width: auto;
+.sr-only.focusable:active,
+.sr-only.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
 }
 
 /*
@@ -160,7 +474,7 @@ textarea {
  */
 
 .invisible {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 /*
@@ -175,14 +489,14 @@ textarea {
  *    `:before` to contain the top-margins of child elements.
  */
 
-.clearfix:before,
-.clearfix:after {
-    content: " "; /* 1 */
-    display: table; /* 2 */
+.clearfix::before,
+.clearfix::after {
+  content: " ";
+  display: table;
 }
 
-.clearfix:after {
-    clear: both;
+.clearfix::after {
+  clear: both;
 }
 
 /* ==========================================================================
@@ -192,89 +506,87 @@ textarea {
    ========================================================================== */
 
 @media only screen and (min-width: 35em) {
-    /* Style adjustments for viewports that meet the condition */
+  /* Style adjustments for viewports that meet the condition */
 }
 
 @media print,
-       (-webkit-min-device-pixel-ratio: 1.25),
-       (min-resolution: 1.25dppx),
-       (min-resolution: 120dpi) {
-    /* Style adjustments for high resolution devices */
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
 }
 
 /* ==========================================================================
    Print styles.
    Inlined to avoid the additional HTTP request:
-   http://www.phpied.com/delay-loading-your-print-css/
+   https://www.phpied.com/delay-loading-your-print-css/
    ========================================================================== */
 
 @media print {
-    *,
-    *:before,
-    *:after {
-        background: transparent !important;
-        color: #000 !important; /* Black prints faster:
-                                   http://www.sanbeiji.com/archives/953 */
-        box-shadow: none !important;
-        text-shadow: none !important;
-    }
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
 
-    a,
-    a:visited {
-        text-decoration: underline;
-    }
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
 
-    a[href]:after {
-        content: " (" attr(href) ")";
-    }
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
 
-    abbr[title]:after {
-        content: " (" attr(title) ")";
-    }
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
 
-    /*
-     * Don't show links that are fragment identifiers,
-     * or use the `javascript:` pseudo protocol
-     */
+/*
+ * Don't show links that are fragment identifiers,
+ * or use the `javascript:` pseudo protocol
+ */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+ 
+  pre {
+    white-space: pre-wrap !important;
+  }
+ 
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+ 
+/*
+ * Printing Tables:
+ * https://web.archive.org/web/20180815150934/http://css-discuss.incutio.com/wiki/Printing_Tables
+ */
+  thead {
+    display: table-header-group;
+  }
 
-    a[href^="#"]:after,
-    a[href^="javascript:"]:after {
-        content: "";
-    }
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
 
-    pre,
-    blockquote {
-        border: 1px solid #999;
-        page-break-inside: avoid;
-    }
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
 
-    /*
-     * Printing Tables:
-     * http://css-discuss.incutio.com/wiki/Printing_Tables
-     */
-
-    thead {
-        display: table-header-group;
-    }
-
-    tr,
-    img {
-        page-break-inside: avoid;
-    }
-
-    img {
-        max-width: 100% !important;
-    }
-
-    p,
-    h2,
-    h3 {
-        orphans: 3;
-        widows: 3;
-    }
-
-    h2,
-    h3 {
-        page-break-after: avoid;
-    }
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
 }
